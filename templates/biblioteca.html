@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block titulo %}
+    <title>Biblioteca do {{ meunome }}</title>
+{% endblock %}
+{% block conteudo %}
+    <h1>Minha Biblioteca</h1>
+    <table class="table table-dark table-striped">
+        <thead>
+            <tr>
+            {% for livro in meuhtml[0].keys() %}
+              {% if livro == 'isbn' %} 
+               <th>{{livro | upper}}</th>
+               {% else %}
+                <th>{{livro | capitalize | replace('_', ' ') }}</th>
+               {% endif %}
+            {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for livro in meuhtml %}
+            <tr>
+                <td>{{livro.isbn}}</td>
+                <td>{{livro['titulo']}}</td>
+                <td>{{livro.autor}}</td>
+                <td>{{livro.gênero}}</td>
+                <td>{{livro['ano_publicação']}}</td>
+                <td>{{livro.editora}}</td>
+                <td>{{livro.páginas}}</td>
+                <td>{{livro['status']}}</td>
+                <td>{{livro['localização']}}</td>
+                <td>
+                    <form action="/biblioteca" method="POST" name='acao' value='{{ livro.isbn }}' onsubmit="return confirm('Confirmar Exclusão?');" style="display:inline;">
+                        <input type="text">
+                        <button type="submit" class="btn-deletar">EXCLUIR</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
